@@ -682,7 +682,7 @@ const projects = [
             "https://picsum.photos/seed/betweenus03/1000/1000",
             "https://picsum.photos/seed/betweenus04/1000/1000"
         ]
-    }
+    },
 
     {
         id: 18,
