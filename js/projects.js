@@ -684,4 +684,27 @@ const projects = [
         ]
     }
 
+    {
+        id: 18,
+
+        title: {
+            en: "04.12.2026 — PROVA GITHUB",
+            ca: "04.12.2026 — GITHUB TEST"
+        },
+
+        type: "video",
+
+        description: {
+            en: "bla bla bal",
+            ca: "bla bla bal"
+        },
+
+        gallery: [
+            "https://picsum.photos/seed/fragments01/1200/800",
+            "https://picsum.photos/seed/fragments02/1200/800",
+            "https://picsum.photos/seed/fragments03/1200/800",
+            "https://picsum.photos/seed/fragments04/1200/800"
+        ]
+    },
+
 ];
