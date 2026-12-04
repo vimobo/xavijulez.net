@@ -91,6 +91,28 @@ function getText(value) {
     return "";
 }
 
+// Project dates are stored as "YYYY-MM-DD". Anything else counts as undated.
+const DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+// Full title as shown on the site: "DD.MM.YYYY — Name".
+function getProjectTitle(project) {
+    const date = DATE_PATTERN.exec(project.date);
+
+    return [
+        date ? `${date[3]}.${date[2]}.${date[1]}` : "",
+        getText(project.title).trim()
+    ].filter(Boolean).join(" — ");
+}
+
+// Newest first, whatever the order in projects.js. Undated projects go last.
+function sortByDate(list) {
+    const key = project => DATE_PATTERN.test(project.date) ? project.date : "";
+
+    return [...list].sort((a, b) => key(b).localeCompare(key(a)));
+}
+
+const sortedProjects = sortByDate(projects);
+
 // Return an empty string for missing translations instead of showing the key.
 function t(key) {
     return translations[currentLanguage]?.[key]
@@ -145,7 +167,7 @@ function getProjectPreview(project) {
         if (src) {
             return {
                 src,
-                alt: getText(candidate?.alt).trim() || getText(project.title).trim()
+                alt: getText(candidate?.alt).trim() || getProjectTitle(project)
             };
         }
     }
@@ -157,7 +179,7 @@ function getProjectPreview(project) {
             if (src) {
                 return {
                     src,
-                    alt: getText(candidate?.alt).trim() || getText(project.title).trim()
+                    alt: getText(candidate?.alt).trim() || getProjectTitle(project)
                 };
             }
         }
@@ -170,7 +192,7 @@ function getProjectPreview(project) {
             if (src) {
                 return {
                     src,
-                    alt: getText(section?.imageAlt).trim() || getText(project.title).trim()
+                    alt: getText(section?.imageAlt).trim() || getProjectTitle(project)
                 };
             }
         }
@@ -195,7 +217,7 @@ function renderIntroduction() {
 
     // Build a 3 x 3 visual index from the first nine projects that have images.
     // Each image opens the matching project article through the existing SPA navigation.
-    const introProjects = projects
+    const introProjects = sortedProjects
         .map(project => ({
             project,
             preview: getProjectPreview(project)
@@ -209,7 +231,7 @@ function renderIntroduction() {
                 ${galleryTitle ? `<h2>${escapeHTML(galleryTitle)}</h2>` : ""}
                 <div class="intro-project-grid">
                     ${introProjects.map(({ project, preview }) => {
-                        const title = getText(project.title).trim() || `Project ${project.id}`;
+                        const title = getProjectTitle(project) || `Project ${project.id}`;
                         const alt = preview.alt || title;
 
                         return `
@@ -317,8 +339,8 @@ function updateNavBrand() {
 
 function renderProjectList() {
 
-    const projectItems = projects.map(project => {
-        const title = getText(project.title).trim() || `Project ${project.id}`;
+    const projectItems = sortedProjects.map(project => {
+        const title = getProjectTitle(project) || `Project ${project.id}`;
         const type = PROJECT_TYPES.includes(project.type) ? project.type : "";
 
         return `
@@ -531,7 +553,7 @@ function renderProject(id) {
         return;
     }
 
-    const title = getText(project.title).trim();
+    const title = getProjectTitle(project);
     const description = getText(project.description).trim();
     const sectionsHTML = Array.isArray(project.sections)
         ? project.sections.map(renderSection).filter(Boolean).join("")

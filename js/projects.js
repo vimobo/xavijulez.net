@@ -18,9 +18,11 @@ const projects = [
     {
         id: 1,
 
+        date: "2025-10-18",
+
         title: {
-            en: "18.10.2025 — Fragments in Motion",
-            ca: "18.10.2025 — Fragments en moviment"
+            en: "Fragments in Motion",
+            ca: "Fragments en moviment"
         },
 
         type: "video",
@@ -62,9 +64,11 @@ const projects = [
     {
         id: 2,
 
+        date: "2025-07-04",
+
         title: {
-            en: "04.07.2025 — A Place Between",
-            ca: "04.07.2025 — Un lloc entremig"
+            en: "A Place Between",
+            ca: "Un lloc entremig"
         },
 
         type: "live",
@@ -102,9 +106,11 @@ const projects = [
     {
         id: 3,
 
+        date: "2025-03-21",
+
         title: {
-            en: "21.03.2025 — Echoes of the City",
-            ca: "21.03.2025 — Ecos de la ciutat"
+            en: "Echoes of the City",
+            ca: "Ecos de la ciutat"
         },
 
         type: "video",
@@ -141,9 +147,11 @@ const projects = [
     {
         id: 4,
 
+        date: "2024-12-12",
+
         title: {
-            en: "12.12.2024 — Light Leaks",
-            ca: "12.12.2024 — Fuites de llum"
+            en: "Light Leaks",
+            ca: "Fuites de llum"
         },
 
         type: "video",
@@ -185,9 +193,11 @@ const projects = [
     {
         id: 5,
 
+        date: "2024-09-06",
+
         title: {
-            en: "06.09.2024 — The Shape of Sound",
-            ca: "06.09.2024 — La forma del so"
+            en: "The Shape of Sound",
+            ca: "La forma del so"
         },
 
         type: "video",
@@ -218,9 +228,11 @@ const projects = [
     {
         id: 6,
 
+        date: "2024-05-15",
+
         title: {
-            en: "15.05.2024 — Moving Silence",
-            ca: "15.05.2024 — Silenci en moviment"
+            en: "Moving Silence",
+            ca: "Silenci en moviment"
         },
 
         type: "video",
@@ -256,9 +268,11 @@ const projects = [
     {
         id: 7,
 
+        date: "2023-11-22",
+
         title: {
-            en: "22.11.2023 — Afterimage",
-            ca: "22.11.2023 — Imatge persistent"
+            en: "Afterimage",
+            ca: "Imatge persistent"
         },
 
         type: "video",
@@ -291,9 +305,11 @@ const projects = [
     {
         id: 8,
 
+        date: "2023-06-08",
+
         title: {
-            en: "08.06.2023 — Notes from Somewhere",
-            ca: "08.06.2023 — Notes d'algun lloc"
+            en: "Notes from Somewhere",
+            ca: "Notes d'algun lloc"
         },
 
         type: "video",
@@ -333,9 +349,11 @@ const projects = [
     {
         id: 9,
 
+        date: "2025-09-14",
+
         title: {
-            en: "14.09.2025 — Resonant Space",
-            ca: "14.09.2025 — Espai ressonant"
+            en: "Resonant Space",
+            ca: "Espai ressonant"
         },
 
         type: "live",
@@ -378,9 +396,11 @@ const projects = [
     {
         id: 10,
 
+        date: "2025-05-30",
+
         title: {
-            en: "30.05.2025 — Light as Matter",
-            ca: "30.05.2025 — La llum com a matèria"
+            en: "Light as Matter",
+            ca: "La llum com a matèria"
         },
 
         type: "live",
@@ -416,9 +436,11 @@ const projects = [
     {
         id: 11,
 
+        date: "2024-11-16",
+
         title: {
-            en: "16.11.2024 — Temporary Frequencies",
-            ca: "16.11.2024 — Freqüències temporals"
+            en: "Temporary Frequencies",
+            ca: "Freqüències temporals"
         },
 
         type: "live",
@@ -458,9 +480,11 @@ const projects = [
     {
         id: 12,
 
+        date: "2024-07-20",
+
         title: {
-            en: "20.07.2024 — Room for Echoes",
-            ca: "20.07.2024 — Espai per als ecos"
+            en: "Room for Echoes",
+            ca: "Espai per als ecos"
         },
 
         type: "live",
@@ -495,9 +519,11 @@ const projects = [
     {
         id: 13,
 
+        date: "2024-03-02",
+
         title: {
-            en: "02.03.2024 — Pulse Field",
-            ca: "02.03.2024 — Camp de pols"
+            en: "Pulse Field",
+            ca: "Camp de pols"
         },
 
         type: "live",
@@ -541,9 +567,11 @@ const projects = [
     {
         id: 14,
 
+        date: "2023-08-18",
+
         title: {
-            en: "18.08.2023 — Sound Garden",
-            ca: "18.08.2023 — Jardí sonor"
+            en: "Sound Garden",
+            ca: "Jardí sonor"
         },
 
         type: "live",
@@ -575,9 +603,11 @@ const projects = [
     {
         id: 15,
 
+        date: "2023-02-11",
+
         title: {
-            en: "11.02.2023 — Between Us",
-            ca: "11.02.2023 — Entre nosaltres"
+            en: "Between Us",
+            ca: "Entre nosaltres"
         },
 
         type: "live",
@@ -612,9 +642,11 @@ const projects = [
     {
         id: 16,
 
+        date: "2023-02-11",
+
         title: {
-            en: "11.02.2023 — Between Us",
-            ca: "11.02.2023 — Entre nosaltres"
+            en: "Between Us",
+            ca: "Entre nosaltres"
         },
 
         type: "live",
@@ -649,9 +681,11 @@ const projects = [
     {
         id: 17,
 
+        date: "2023-02-11",
+
         title: {
-            en: "11.02.2023 — Between Us",
-            ca: "11.02.2023 — Entre nosaltres"
+            en: "Between Us",
+            ca: "Entre nosaltres"
         },
 
         type: "live",
@@ -687,9 +721,11 @@ const projects = [
     {
         id: 18,
 
+        date: "2026-12-04",
+
         title: {
-            en: "04.12.2026 — PROVA GITHUB",
-            ca: "04.12.2026 — GITHUB TEST"
+            en: "PROVA GITHUB",
+            ca: "GITHUB TEST"
         },
 
         type: "video",

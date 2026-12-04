@@ -17,7 +17,8 @@ Cada projecte pot tenir aquests camps:
 | Camp | Funció |
 |---|---|
 | `id` | Número identificador únic |
-| `title` | Nom del projecte |
+| `date` | Data del projecte, en format `AAAA-MM-DD` |
+| `title` | Nom del projecte, sense la data |
 | `type` | Categoria: `video` o `live` |
 | `description` | Descripció breu |
 | `sections` | Blocs de text, imatges o vídeos |
@@ -25,6 +26,25 @@ Cada projecte pot tenir aquests camps:
 | `url` | Enllaç extern del projecte |
 
 Els únics camps obligatoris són `id` i `type`. La resta són opcionals.
+
+### Data i ordre dels projectes
+
+La data s'escriu només al camp `date`, en format any-mes-dia:
+
+```javascript
+date: "2025-10-18",
+
+title: {
+    ca: "Fragments en moviment",
+    en: "Fragments in Motion"
+}
+```
+
+La pàgina l'afegeix automàticament davant del títol: **18.10.2025 — Fragments en moviment**.
+
+Els projectes s'ordenen sols per data, amb els més nous a dalt. La posició dins de l'array `projects` no importa, excepte entre projectes amb la mateixa data.
+
+Un projecte sense `date`, o amb un altre format, es mostra sense data i al final de la llista.
 
 ## 3. Categories
 
@@ -167,7 +187,9 @@ Aquest exemple es pot copiar i utilitzar com a base:
 
 ```javascript
 {
-    id: 16,
+    id: 19,
+
+    date: "2026-01-15",
 
     title: {
         ca: "Nova instal·lació",
