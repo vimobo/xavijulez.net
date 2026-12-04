@@ -1,285 +1,248 @@
-# Portfolio – Project Editing Guide
+# Guia per afegir projectes al portafoli
 
-This guide explains how to add, edit and organise projects on the portfolio website.
+## 1. On afegir els projectes?
 
-## 1. Where to edit projects
-
-All project information is stored in:
+Tots els projectes es gestionen des del fitxer:
 
 `js/projects.js`
 
-The website automatically generates the project list, category filters and project content using this file.
+Per afegir-ne un de nou, només cal copiar un projecte existent, enganxar-lo al final de l'array `projects` i modificar-ne les dades.
 
-**You do not need to edit `index.html`, `style.css` or `main.js` to add a project.**
+No cal modificar `main.js`, `index.html` ni `style.css`.
 
-## 2. Project structure
+## 2. Estructura d'un projecte
 
-Each project is an object inside the `projects` array.
+Cada projecte pot tenir aquests camps:
 
-| Field | Required | Description |
-|---|---|---|
-| `id` | Yes | Unique project identifier |
-| `title` | No | Project title |
-| `type` | Yes | Category used by the filters |
-| `categoryLabel` | No | Custom translated category name |
-| `description` | No | Short project description |
-| `sections` | No | Content blocks containing text, images or videos |
-| `gallery` | No | Collection of photographs |
-| `url` | No | External project link |
+| Camp | Funció |
+|---|---|
+| `id` | Número identificador únic |
+| `title` | Nom del projecte |
+| `type` | Categoria: `video` o `live` |
+| `description` | Descripció breu |
+| `sections` | Blocs de text, imatges o vídeos |
+| `gallery` | Galeria de fotografies |
+| `url` | Enllaç extern del projecte |
 
-## 3. Adding a project
+Els únics camps obligatoris són `id` i `type`. La resta són opcionals.
 
-1. Open `js/projects.js`.
-2. Find the `projects` array.
-3. Copy an existing project object.
-4. Paste it before the closing `];`.
-5. Change its ID, title, category and content.
-6. Add the correct image and video paths.
-7. Save the file and refresh the website.
+## 3. Categories
 
-Every project must have a different ID.
+Cada projecte ha de tenir una de les dues categories:
 
-## 4. Categories and filters
+- `video`: projectes audiovisuals i vídeos.
+- `live`: instal·lacions i projectes en directe.
 
-The `type` field defines the category of a project.
-
-Examples:
-
-- `live`
-- `video`
-
-Projects with the same type appear under the same filter.
-
-New filters are created automatically when a new category is added.
-
-You can also define a translated category label:
+Exemple:
 
 ```javascript
-categoryLabel: {
-    en: "Photography",
-    es: "Fotografía"
-}
+type: "video"
 ```
 
-## 5. Languages and translations
-
-The website supports English and Spanish.
-
-For text that should change with the selected language, use an object:
-
-```javascript
-title: {
-    en: "Music Festival",
-    es: "Festival de Música"
-}
-```
-
-For text that should be the same in both languages, use a normal string:
+o bé:
 
 ```javascript
 type: "live"
 ```
 
-The same translation structure can be used for titles, descriptions, section text, image descriptions and captions.
+La pàgina afegeix automàticament el triangle corresponent.
 
-If a translation is missing, the website uses the English version when available.
+## 4. Idiomes
 
-## 6. Content sections
+Els textos poden estar en català i anglès.
 
-The `sections` field is an array of content blocks.
-
-Each section can contain:
-
-| Field | Description |
-|---|---|
-| `title` | Section heading |
-| `text` | Paragraph |
-| `image` | Image path |
-| `imageAlt` | Image description for accessibility |
-| `video` | Video path |
-
-All section fields are optional.
-
-### Text-only section
+Per exemple:
 
 ```javascript
-{
-    text: {
-        en: "Project description.",
-        es: "Descripción del proyecto."
+title: {
+    ca: "Projecte audiovisual",
+    en: "Audiovisual project"
+}
+```
+
+Cal fer el mateix amb la descripció, els títols de les seccions i els textos que vulguem traduir.
+
+Les imatges, els vídeos i els enllaços no necessiten traducció.
+
+## 5. Seccions de contingut
+
+El camp `sections` permet afegir blocs de contingut en l'ordre que vulguem.
+
+Cada bloc pot tenir:
+
+- `title`: títol de la secció.
+- `text`: text explicatiu.
+- `image`: ruta d'una imatge.
+- `imageAlt`: descripció de la imatge.
+- `video`: ruta d'un vídeo.
+
+Tots els camps són opcionals.
+
+Exemple:
+
+```javascript
+sections: [
+    {
+        title: {
+            ca: "Sobre el projecte",
+            en: "About the project"
+        },
+
+        text: {
+            ca: "Descripció del projecte.",
+            en: "Project description."
+        },
+
+        image: "./img/projecte/foto1.jpg"
+    },
+
+    {
+        title: {
+            ca: "Resultat final",
+            en: "Final result"
+        },
+
+        video: "./video/projecte/final.mp4"
     }
-}
+]
 ```
 
-### Section with title and image
+Es poden afegir tantes seccions com calgui.
+
+## 6. Galeria de fotografies
+
+El camp `gallery` permet crear una galeria automàticament.
+
+Es poden afegir fotografies de dues maneres:
+
+**Opció 1: només la ruta**
 
 ```javascript
-{
-    title: {
-        en: "The process",
-        es: "El proceso"
-    },
-    image: "./img/project/process.jpg"
-}
+gallery: [
+    "./img/projecte/foto1.jpg",
+    "./img/projecte/foto2.jpg",
+    "./img/projecte/foto3.jpg"
+]
 ```
 
-### Section with video
+**Opció 2: amb descripció i peu de foto**
 
 ```javascript
-{
-    title: {
-        en: "Final result",
-        es: "Resultado final"
-    },
-    video: "./video/project/final.mp4"
-}
-```
+gallery: [
+    {
+        src: "./img/projecte/foto1.jpg",
 
-You can add as many sections as you need.
+        alt: {
+            ca: "Escenari principal",
+            en: "Main stage"
+        },
 
-## 7. Photo gallery
-
-The `gallery` field contains the photographs displayed in the project collage.
-
-You can use a simple image path:
-
-```javascript
-"./img/project/photo1.jpg"
-```
-
-Or an object with additional information:
-
-```javascript
-{
-    src: "./img/project/photo1.jpg",
-
-    alt: {
-        en: "Main stage",
-        es: "Escenario principal"
-    },
-
-    caption: {
-        en: "Main stage",
-        es: "Escenario principal"
+        caption: {
+            ca: "Vista general",
+            en: "Overview"
+        }
     }
-}
+]
 ```
 
-The gallery supports portrait, landscape and square photographs.
+Les fotografies es mostren completes, sense retallar-les ni deformar-les.
 
-Images keep their original proportions. They are not automatically cropped or stretched.
+És recomanable que totes les fotografies d'una mateixa galeria tinguin la mateixa proporció. Cada projecte pot tenir una proporció diferent.
 
-You do not need to specify the aspect ratio.
+## 7. Enllaç extern
 
-## 8. External project links
-
-Use the optional `url` field to add a link to the project website:
+El camp `url` afegeix un enllaç al final de l'article.
 
 ```javascript
 url: "https://example.com"
 ```
 
-The website automatically displays a "Visit project" link.
+Quan es prem, s'obre en una pestanya nova.
 
-Leave this field out if the project does not have an external link.
+Si el projecte no té cap enllaç extern, simplement no cal afegir aquest camp.
 
-## 9. Example of a complete project
+## 8. Exemple de projecte complet
+
+Aquest exemple es pot copiar i utilitzar com a base:
 
 ```javascript
 {
-    id: 4,
+    id: 16,
 
     title: {
-        en: "Photography Project",
-        es: "Proyecto Fotográfico"
+        ca: "Nova instal·lació",
+        en: "New installation"
     },
 
-    type: "photography",
-
-    categoryLabel: {
-        en: "Photography",
-        es: "Fotografía"
-    },
+    type: "live",
 
     description: {
-        en: "A photography project.",
-        es: "Un proyecto de fotografía."
+        ca: "Descripció breu de la instal·lació.",
+        en: "Short description of the installation."
     },
 
     sections: [
         {
             title: {
-                en: "About",
-                es: "Información"
+                ca: "Concepte",
+                en: "Concept"
             },
 
             text: {
-                en: "Information about the project.",
-                es: "Información sobre el proyecto."
-            }
+                ca: "Explicació del projecte.",
+                en: "Project explanation."
+            },
+
+            image: "./img/nova-installacio/foto1.jpg"
         },
 
         {
             title: {
-                en: "Final result",
-                es: "Resultado final"
+                ca: "Documentació",
+                en: "Documentation"
             },
 
-            image: "./img/photography/result.jpg",
-
-            imageAlt: {
-                en: "Final photograph",
-                es: "Fotografía final"
-            }
+            video: "./video/nova-installacio.mp4"
         }
     ],
 
     gallery: [
-        "./img/photography/photo1.jpg",
-
-        {
-            src: "./img/photography/photo2.jpg",
-
-            alt: {
-                en: "Behind the scenes",
-                es: "Detrás de las cámaras"
-            }
-        },
-
-        "./img/photography/photo3.jpg"
+        "./img/nova-installacio/foto2.jpg",
+        "./img/nova-installacio/foto3.jpg",
+        "./img/nova-installacio/foto4.jpg"
     ],
 
     url: "https://example.com"
 }
 ```
 
-## 10. File organisation
+## 9. On guardar les fotografies i els vídeos?
 
-Keep project images and videos organised in folders.
+És recomanable crear una carpeta per a cada projecte.
 
-Example:
+Exemple:
 
 ```text
 img/
-    photography/
-        result.jpg
-        photo1.jpg
-        photo2.jpg
-        photo3.jpg
+    nova-installacio/
+        foto1.jpg
+        foto2.jpg
+        foto3.jpg
+        foto4.jpg
 
 video/
-    photography/
-        presentation.mp4
+    nova-installacio.mp4
 ```
 
-Always check that the paths in `projects.js` match the actual file locations.
+Les rutes que s'escriuen a `projects.js` han de coincidir amb la ubicació real dels fitxers.
 
-## 11. Important rules
+## 10. Recomanacions importants
 
-- Never repeat a project ID.
-- Always define a project type.
-- Use the same type for projects in the same category.
-- Use commas between projects and array items.
-- Use relative paths for local images and videos.
-- Keep image and video files inside the corresponding folders.
-- Do not edit `main.js` or `index.html` to add new projects or categories.
+- No repetir mai un `id`.
+- Utilitzar sempre `video` o `live` com a categoria.
+- Posar comes entre els projectes de l'array.
+- Comprovar que les rutes de les imatges i els vídeos siguin correctes.
+- Els camps opcionals es poden eliminar quan no es necessitin.
+- No modificar altres fitxers per afegir un projecte.
+
+**En resum:** per publicar un projecte nou, només cal afegir-ne les dades a `projects.js` i guardar les fotografies i els vídeos a les carpetes corresponents.

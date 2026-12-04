@@ -93,7 +93,9 @@ const projects = [
             "https://picsum.photos/seed/placebetween03/1200/800",
             "https://picsum.photos/seed/placebetween04/1200/800",
             "https://picsum.photos/seed/placebetween05/1200/800"
-        ]
+        ],
+
+        url: "https://github.com/vimobo"
     },
 
 
@@ -516,6 +518,13 @@ const projects = [
                     ca: "La instal·lació respon al moviment dels visitants."
                 },
                 video: sampleVideo
+            },
+            {
+
+                text: {
+                    en: "The installation responds to the movement of visitors.",
+                    ca: "La instal·lació respon al moviment dels visitants."
+                },
             }
         ],
 
@@ -589,6 +598,80 @@ const projects = [
                     ca: "Una experiència compartida creada a través del so, l'espai i la interacció."
                 },
                 video: sampleVideo
+            }
+        ],
+
+        // Square gallery
+        gallery: [
+            "https://picsum.photos/seed/betweenus01/1000/1000",
+            "https://picsum.photos/seed/betweenus02/1000/1000",
+            "https://picsum.photos/seed/betweenus03/1000/1000",
+            "https://picsum.photos/seed/betweenus04/1000/1000"
+        ]
+    },
+    {
+        id: 16,
+
+        title: {
+            en: "11.02.2023 — Between Us",
+            ca: "11.02.2023 — Entre nosaltres"
+        },
+
+        type: "live",
+
+        description: {
+            en: "A participatory live installation exploring the relationship between sound and collective experience.",
+            ca: "Una instal·lació participativa en directe que explora la relació entre el so i l'experiència col·lectiva."
+        },
+
+        sections: [
+            {
+                title: {
+                    en: "Live experience",
+                    ca: "Experiència en directe"
+                },
+                text: {
+                    en: "A shared experience created through sound, space and interaction.",
+                    ca: "Una experiència compartida creada a través del so, l'espai i la interacció."
+                },
+                video: sampleVideo,
+            }
+        ],
+
+        // Square gallery
+        gallery: [
+            "https://picsum.photos/seed/betweenus01/1000/1000",
+            "https://picsum.photos/seed/betweenus02/1000/1000",
+            "https://picsum.photos/seed/betweenus03/1000/1000",
+            "https://picsum.photos/seed/betweenus04/1000/1000"
+        ]
+    },
+    {
+        id: 17,
+
+        title: {
+            en: "11.02.2023 — Between Us",
+            ca: "11.02.2023 — Entre nosaltres"
+        },
+
+        type: "live",
+
+        description: {
+            en: "A participatory live installation exploring the relationship between sound and collective experience.",
+            ca: "Una instal·lació participativa en directe que explora la relació entre el so i l'experiència col·lectiva."
+        },
+
+        sections: [
+            {
+                title: {
+                    en: "Live experience",
+                    ca: "Experiència en directe"
+                },
+                text: {
+                    en: "A shared experience created through sound, space and interaction.",
+                    ca: "Una experiència compartida creada a través del so, l'espai i la interacció."
+                },
+                video: sampleVideo,
             }
         ],
 
